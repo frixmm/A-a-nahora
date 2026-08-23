@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Hora do Açaí | Açaí em Castanhal</title>
+<meta name="description" content="Conheça a Hora do Açaí em Castanhal, confira informações, avaliações, localização e nosso cardápio.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Hora do Açaí | Açaí em Castanhal">
+<meta property="og:description" content="Conheça a Hora do Açaí em Castanhal, confira informações, avaliações, localização e nosso cardápio.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍇</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================================
+   HORA DO AÇAÍ — styles.css
+   Organização: 1) Tokens  2) Reset  3) Base  4) Layout utils  5) Componentes
+   6) Seções  7) Responsivo  8) Acessibilidade / motion
+   ========================================================================= */
+
+/* ---------- 1. TOKENS ---------- */
+:root{
+  /* Paleta — inspirada no próprio açaí: polpa quase preta, roxo médio,
+     creme natural, dourado madeira (colher/tapioca), verde-folha da palmeira */
+  --acai-black:   #1c0f26;
+  --acai-deep:    #33193f;
+  --acai-medium:  #6b2a5e;
+  --acai-berry:   #9a3f72;
+  --cream:        #f7f1e6;
+  --cream-soft:   #efe6d4;
+  --gold:         #c99a48;
+  --gold-soft:    #e4c583;
+  --leaf:         #465e40;
+  --ink:          #211327;
+  --white:        #ffffff;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --container-w: 1180px;
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 10px;
+
+  --ease: cubic-bezier(.22,1,.36,1);
+  --dur-fast: .25s;
+  --dur-med: .5s;
+  --dur-slow: .9s;
+
+  --shadow-sm: 0 4px 16px rgba(28,15,38,.08);
+  --shadow-md: 0 14px 40px rgba(28,15,38,.16);
+  --shadow-lg: 0 24px 70px rgba(28,15,38,.28);
+}
+
+/* ---------- 2. RESET ---------- */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; scroll-padding-top:84px; }
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; background:none; border:none; cursor:pointer; color:inherit; }
+ul{ list-style:none; }
+input,button{ -webkit-tap-highlight-color:transparent; }
+
+/* ---------- 3. BASE ---------- */
+body{
+  font-family:var(--font-body);
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+h1,h2,h3{ font-family:var(--font-display); font-weight:600; line-height:1.08; letter-spacing:-.01em; }
+
+.skip-link{
+  position:absolute; left:-999px; top:0; background:var(--acai-black); color:var(--cream);
+  padding:.8rem 1.2rem; z-index:999; border-radius:0 0 8px 0;
+}
+.skip-link:focus{ left:0; }
+
+:focus-visible{ outline:3px solid var(--gold); outline-offset:3px; }
+
+/* ---------- 4. LAYOUT UTILS ---------- */
+.container{ max-width:var(--container-w); margin-inline:auto; padding-inline:24px; }
+.eyebrow{
+  display:inline-block; font-size:.78rem; font-weight:700; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--gold); margin-bottom:.9rem;
+}
+.section-title{ font-size:clamp(2rem,4.5vw,3rem); color:var(--acai-black); }
+.section-title em{ font-style:italic; color:var(--acai-berry); font-weight:500; }
+.section-sub{ margin-top:.8rem; font-size:1.05rem; color:#5c4a63; max-width:46ch; }
+.section-head{ margin-bottom:2.8rem; }
+.section-head .reviews__score{ margin-top:1.4rem; }
+
+section{ padding-block:clamp(4rem,8vw,6.5rem); }
+
+.divider{ color:var(--gold-soft); padding-block:.5rem; }
+.divider svg{ width:100%; height:20px; display:block; }
+
+/* ---------- 5. COMPONENTES ---------- */
+
+/* Botões */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  padding:1rem 1.7rem; border-radius:100px; font-weight:700; font-size:.95rem;
+  letter-spacing:.01em; transition:transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  white-space:nowrap;
+}
+.btn--primary{ background:var(--gold); color:var(--acai-black); box-shadow:var(--shadow-sm); }
+.btn--primary:hover{ transform:translateY(-2px); box-shadow:var(--shadow-md); background:var(--gold-soft); }
+.btn--outline{ border:1.5px solid var(--acai-deep); color:var(--acai-deep); }
+.btn--outline:hover{ background:var(--acai-deep); color:var(--cream); transform:translateY(-2px); }
+.btn--ghost-light{ border:1.5px solid rgba(247,241,230,.55); color:var(--cream); }
+.btn--ghost-light:hover{ background:rgba(247,241,230,.12); border-color:var(--cream); transform:translateY(-2px); }
+.btn--small{ padding:.65rem 1.15rem; font-size:.82rem; }
+.btn:active{ transform:translateY(0) scale(.98); }
+
+/* ---------- NAVBAR ---------- */
+.navbar{
+  position:fixed; inset-inline:0; top:0; z-index:200;
+  padding-block:18px;
+  transition:padding var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.navbar.is-scrolled{
+  background:rgba(28,15,38,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  padding-block:11px; box-shadow:0 6px 30px rgba(0,0,0,.18);
+}
+.navbar__inner{ display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+
+.navbar__logo{ display:flex; align-items:center; gap:.55rem; color:var(--cream); }
+.navbar__logo-mark{ color:var(--gold); display:flex; }
+.navbar__logo-text{ font-family:var(--font-display); font-size:1.28rem; font-weight:600; letter-spacing:-.01em; }
+.navbar__logo-text em{ font-style:italic; color:var(--gold); }
+
+.navbar__links{ display:flex; align-items:center; gap:2rem; }
+.nav-link{
+  color:var(--cream); font-size:.92rem; font-weight:600; position:relative; padding-block:.3rem;
+  opacity:.88; transition:opacity var(--dur-fast);
+}
+.nav-link::after{
+  content:""; position:absolute; left:0; bottom:-2px; height:2px; width:0; background:var(--gold);
+  transition:width var(--dur-fast) var(--ease);
+}
+.nav-link:hover{ opacity:1; }
+.nav-link:hover::after{ width:100%; }
+.navbar__cta{ margin-left:.4rem; }
+
+.navbar__burger{
+  display:none; flex-direction:column; justify-content:center; gap:5px; width:42px; height:42px;
+  z-index:210; position:relative;
+}
+.navbar__burger span{
+  display:block; width:24px; height:2px; background:var(--cream); border-radius:2px;
+  transition:transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+}
+.navbar__overlay{
+  position:fixed; inset:0; background:rgba(20,10,26,.5); backdrop-filter:blur(2px);
+  opacity:0; visibility:hidden; transition:opacity var(--dur-med) var(--ease); z-index:150;
+}
+.navbar__overlay.is-active{ opacity:1; visibility:visible; }
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative; min-height:100svh; display:flex; align-items:flex-end;
+  color:var(--cream); isolation:isolate; overflow:hidden;
+}
+.hero__media{ position:absolute; inset:0; z-index:-1; }
+.hero__img{ width:100%; height:100%; object-fit:cover; }
+.hero__gradient{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(24,12,32,.35) 0%, rgba(24,12,32,.35) 30%, rgba(20,10,27,.86) 82%, #1c0f26 100%),
+    linear-gradient(90deg, rgba(20,10,27,.55) 0%, rgba(20,10,27,0) 55%);
+}
+.hero__content{ position:relative; padding-block:180px 80px; z-index:1; }
+.hero__title{ font-size:clamp(2.6rem,7.5vw,5.2rem); }
+.hero__title span{ display:block; }
+.reveal--italic{ font-style:italic; color:var(--gold-soft); font-weight:400; }
+.hero__subtitle{ margin-top:1.1rem; font-size:clamp(1.02rem,2vw,1.25rem); max-width:36ch; color:rgba(247,241,230,.88); }
+.hero__actions{ display:flex; gap:1rem; margin-top:2.2rem; flex-wrap:wrap; }
+.hero__meta{
+  display:flex; align-items:center; gap:1.6rem; margin-top:2.6rem; flex-wrap:wrap;
+  font-size:.92rem; font-weight:600; color:rgba(247,241,230,.92);
+}
+.hero__meta li{ display:flex; align-items:center; gap:.4rem; }
+
+.status-pill{
+  display:inline-flex; align-items:center; gap:.5rem; padding:.4rem .9rem .4rem .6rem;
+  border-radius:100px; background:rgba(247,241,230,.1); border:1px solid rgba(247,241,230,.25);
+}
+.status-dot{ width:8px; height:8px; border-radius:50%; background:#8bd18b; box-shadow:0 0 0 0 rgba(139,209,139,.6); animation:pulse 2s infinite; }
+.status-pill--closed .status-dot{ background:#e08b6f; box-shadow:0 0 0 0 rgba(224,139,111,.6); }
+.status-pill--loading .status-dot{ background:#c9b98f; animation:none; }
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 rgba(139,209,139,.55); }
+  70%{ box-shadow:0 0 0 8px rgba(139,209,139,0); }
+  100%{ box-shadow:0 0 0 0 rgba(139,209,139,0); }
+}
+
+.hero__scroll-cue{
+  position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+  width:26px; height:42px; border:1.5px solid rgba(247,241,230,.5); border-radius:20px;
+}
+.hero__scroll-cue span{
+  display:block; width:4px; height:8px; background:var(--gold); border-radius:3px;
+  margin:7px auto 0; animation:scrollcue 1.8s infinite;
+}
+@keyframes scrollcue{ 0%{ transform:translateY(0); opacity:1;} 70%{ opacity:0;} 100%{ transform:translateY(14px); opacity:0;} }
+
+/* ---------- FEATURE / DESTAQUE ---------- */
+.feature{ background:var(--cream); }
+.feature__grid{ display:grid; grid-template-columns:.9fr 1fr; gap:clamp(2rem,6vw,5rem); align-items:center; }
+.feature__image-wrap{ position:relative; }
+.blob-frame{
+  border-radius:38% 62% 61% 39% / 45% 41% 59% 55%;
+  overflow:hidden; box-shadow:var(--shadow-lg); aspect-ratio:9/10;
+  transition:border-radius .6s var(--ease);
+}
+.blob-frame img{ width:100%; height:100%; object-fit:cover; }
+.feature__badge{
+  position:absolute; bottom:-14px; right:6%; background:var(--acai-black); color:var(--cream);
+  padding:.7rem 1.3rem; border-radius:100px; font-weight:700; font-size:.82rem;
+  box-shadow:var(--shadow-md); border:1px solid rgba(247,241,230,.15);
+}
+.feature__desc{ margin-top:1.2rem; font-size:1.08rem; max-width:44ch; color:#4a3a51; }
+.feature__text .btn{ margin-top:1.8rem; }
+
+/* ---------- MENU ---------- */
+.menu{ background:var(--acai-black); color:var(--cream); position:relative; }
+.menu .eyebrow{ color:var(--gold-soft); }
+.menu .section-title{ color:var(--cream); }
+.menu .section-title em{ color:var(--gold-soft); }
+.menu .section-sub{ color:rgba(247,241,230,.68); }
+
+.menu__tabs{
+  display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:2.4rem;
+}
+.menu__tab{
+  padding:.65rem 1.3rem; border-radius:100px; border:1px solid rgba(247,241,230,.25);
+  color:rgba(247,241,230,.75); font-weight:700; font-size:.88rem; transition:all var(--dur-fast) var(--ease);
+}
+.menu__tab:hover{ border-color:var(--gold); color:var(--cream); }
+.menu__tab.is-active{ background:var(--gold); border-color:var(--gold); color:var(--acai-black); }
+
+.menu__grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.6rem; }
+
+.menu-card{
+  background:var(--acai-deep); border-radius:var(--radius-md); overflow:hidden; position:relative;
+  border:1px solid rgba(247,241,230,.08);
+  transition:transform var(--dur-med) var(--ease), box-shadow var(--dur-med) var(--ease);
+}
+.menu-card:hover{ transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,.4); }
+.menu-card__example{
+  position:absolute; top:12px; left:12px; z-index:2; background:var(--gold); color:var(--acai-black);
+  font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em;
+  padding:.3rem .6rem; border-radius:6px;
+}
+.menu-card__img-wrap{ aspect-ratio:1/1; overflow:hidden; }
+.menu-card__img-wrap img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+.menu-card:hover .menu-card__img-wrap img{ transform:scale(1.07); }
+.menu-card__body{ padding:1.3rem 1.3rem 1.5rem; }
+.menu-card__body h3{ font-size:1.15rem; color:var(--cream); }
+.menu-card__body p{ margin-top:.4rem; font-size:.88rem; color:rgba(247,241,230,.6); min-height:2.6em; }
+.menu-card__footer{ display:flex; align-items:center; justify-content:space-between; margin-top:1.1rem; }
+.menu-card__price{ font-family:var(--font-display); font-weight:600; font-size:1.15rem; color:var(--gold-soft); }
+.menu__note{ margin-top:2.4rem; font-size:.8rem; color:rgba(247,241,230,.45); text-align:center; }
+
+/* ---------- STAT STRIP ---------- */
+.stat-strip{ background:var(--gold); padding-block:2.4rem; }
+.stat-strip__inner{ display:flex; align-items:center; justify-content:center; gap:2.2rem; flex-wrap:wrap; text-align:left; }
+.stat-strip__number{ font-family:var(--font-display); font-size:2.6rem; font-weight:600; color:var(--acai-black); }
+.stars{ color:var(--acai-black); letter-spacing:.1em; font-size:1rem; }
+.stat-strip__count{ font-size:.85rem; font-weight:700; color:rgba(28,15,38,.75); }
+.stat-strip__msg{ font-family:var(--font-display); font-style:italic; font-size:1.2rem; color:var(--acai-black); }
+
+/* ---------- GALLERY ---------- */
+.gallery{ background:var(--cream); }
+.gallery__grid{
+  display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:170px; gap:1rem;
+}
+.gallery__item{
+  position:relative; border-radius:var(--radius-sm); overflow:hidden; cursor:pointer;
+  grid-column:span 2; grid-row:span 1;
+}
+.gallery__item--tall{ grid-row:span 2; }
+.gallery__item--wide{ grid-column:span 2; }
+.gallery__item img{ width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease); }
+.gallery__item::after{
+  content:"🔍"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(28,15,38,0); font-size:1.4rem; opacity:0; transition:all var(--dur-fast) var(--ease); color:var(--cream);
+}
+.gallery__item:hover img{ transform:scale(1.08); }
+.gallery__item:hover::after{ background:rgba(28,15,38,.35); opacity:1; }
+
+.lightbox{
+  position:fixed; inset:0; background:rgba(15,8,20,.94); z-index:500;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; visibility:hidden; transition:opacity var(--dur-med) var(--ease);
+}
+.lightbox.is-active{ opacity:1; visibility:visible; }
+.lightbox__img{ max-width:88vw; max-height:82vh; border-radius:12px; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+.lightbox__close{
+  position:absolute; top:22px; right:26px; color:var(--cream); font-size:1.6rem; width:46px; height:46px;
+  border-radius:50%; display:flex; align-items:center; justify-content:center; transition:background var(--dur-fast);
+}
+.lightbox__close:hover{ background:rgba(247,241,230,.12); }
+.lightbox__nav{
+  position:absolute; top:50%; translate:0 -50%; color:var(--cream); font-size:2.4rem;
+  width:56px; height:56px; display:flex; align-items:center; justify-content:center; border-radius:50%;
+  transition:background var(--dur-fast);
+}
+.lightbox__nav:hover{ background:rgba(247,241,230,.12); }
+.lightbox__nav--prev{ left:12px; } .lightbox__nav--next{ right:12px; }
+
+/* ---------- REVIEWS ---------- */
+.reviews{ background:var(--cream-soft); }
+.reviews__score{ display:flex; align-items:center; gap:1rem; }
+.reviews__score-number{ font-family:var(--font-display); font-size:2.6rem; font-weight:600; color:var(--acai-black); }
+.reviews__score-details span{ font-size:.85rem; color:#5c4a63; font-weight:600; }
+
+.reviews__grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem; margin-top:1rem; }
+.review-card{
+  background:var(--white); border-radius:var(--radius-md); padding:1.7rem; position:relative;
+  box-shadow:var(--shadow-sm); border:1px solid rgba(28,15,38,.05);
+}
+.review-card .stars{ color:var(--gold); }
+.review-card__example{
+  position:absolute; top:14px; right:14px; font-size:.66rem; font-weight:800; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--acai-berry); background:rgba(154,63,114,.1); padding:.25rem .55rem; border-radius:6px;
+}
+.review-card__text{ margin-top:.9rem; color:#5c4a63; font-size:.95rem; font-style:italic; }
+.review-card__author{ margin-top:1rem; font-weight:700; font-size:.86rem; color:var(--acai-black); }
+.reviews__cta{ display:flex; width:max-content; margin:2.6rem auto 0; }
+
+/* ---------- LOCATION ---------- */
+.location{ background:var(--acai-black); color:var(--cream); }
+.location .eyebrow{ color:var(--gold-soft); }
+.location .section-title{ color:var(--cream); }
+.location__grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(2rem,5vw,4rem); align-items:center; }
+.location__list{ margin-top:1.6rem; display:flex; flex-direction:column; gap:.85rem; font-size:1rem; color:rgba(247,241,230,.85); }
+.location__list li{ display:flex; gap:.7rem; align-items:flex-start; }
+.location__list a{ text-decoration:underline; text-underline-offset:3px; }
+.location__text .btn{ margin-top:2rem; }
+
+.location__map{ display:block; }
+.location__map-visual{
+  position:relative; aspect-ratio:1/1; border-radius:var(--radius-lg); overflow:hidden;
+  box-shadow:var(--shadow-lg); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.8rem;
+  transition:transform var(--dur-med) var(--ease);
+}
+.location__map:hover .location__map-visual{ transform:translateY(-4px); }
+.location__map-visual svg{ position:absolute; inset:0; }
+.location__map-pin{ font-size:2.6rem; position:relative; z-index:1; filter:drop-shadow(0 6px 10px rgba(0,0,0,.35)); }
+.location__map-label{
+  position:relative; z-index:1; background:var(--gold); color:var(--acai-black); font-weight:700;
+  padding:.6rem 1.2rem; border-radius:100px; font-size:.85rem;
+}
+
+.info-strip{
+  margin-top:3.4rem; display:flex; flex-wrap:wrap; gap:1rem 2rem; align-items:center; justify-content:center;
+  padding:1.4rem 2rem; border-radius:100px; background:rgba(247,241,230,.06); border:1px solid rgba(247,241,230,.12);
+  font-size:.85rem; color:rgba(247,241,230,.75); text-align:center;
+}
+.info-strip__name{ font-family:var(--font-display); font-weight:600; color:var(--gold-soft); font-size:.95rem; }
+
+/* ---------- WHATSAPP FLOAT ---------- */
+.whatsapp-float{
+  position:fixed; right:20px; bottom:20px; z-index:190;
+  width:58px; height:58px; border-radius:50%; background:#25D366; color:#fff;
+  display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-md);
+  animation:wa-in .5s var(--ease) both, wa-pulse 2.4s ease-in-out infinite 1.2s;
+}
+.whatsapp-float:hover{ transform:scale(1.06); }
+@keyframes wa-in{ from{ opacity:0; transform:translateY(20px) scale(.7); } to{ opacity:1; transform:translateY(0) scale(1); } }
+@keyframes wa-pulse{ 0%,100%{ box-shadow:var(--shadow-md), 0 0 0 0 rgba(37,211,102,.5);} 50%{ box-shadow:var(--shadow-md), 0 0 0 10px rgba(37,211,102,0);} }
+
+/* ---------- FOOTER ---------- */
+.footer{ background:var(--acai-black); color:rgba(247,241,230,.7); padding-block:3.4rem 1.6rem; }
+.footer__grid{ display:flex; justify-content:space-between; gap:2.5rem; flex-wrap:wrap; }
+.footer__logo{ color:var(--cream); }
+.footer__brand p{ margin-top:.6rem; font-size:.9rem; }
+.footer__brand a{ text-decoration:underline; text-underline-offset:3px; }
+.footer__rating{ color:var(--gold-soft); font-weight:700; }
+.footer__links{ display:flex; flex-direction:column; gap:.7rem; font-size:.9rem; }
+.footer__links a:hover{ color:var(--gold-soft); }
+.footer__bottom{ margin-top:2.8rem; padding-top:1.6rem; border-top:1px solid rgba(247,241,230,.1); font-size:.8rem; }
+
+/* ---------- 6. SCROLL REVEAL ---------- */
+[data-reveal]{
+  opacity:0; transform:translateY(26px); transition:opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
+}
+[data-reveal].is-visible{ opacity:1; transform:translateY(0); }
+[data-reveal][data-delay="1"]{ transition-delay:.08s; }
+[data-reveal][data-delay="2"]{ transition-delay:.16s; }
+[data-reveal][data-delay="3"]{ transition-delay:.24s; }
+[data-reveal][data-delay="4"]{ transition-delay:.32s; }
+[data-reveal][data-delay="5"]{ transition-delay:.4s; }
+.hero [data-reveal]{ transition-duration:.8s; }
+
+/* ---------- 7. RESPONSIVE ---------- */
+@media (max-width:960px){
+  .feature__grid, .location__grid{ grid-template-columns:1fr; }
+  .feature__image-wrap{ max-width:420px; margin-inline:auto; }
+  .reviews__grid{ grid-template-columns:repeat(2,1fr); }
+  .location__map{ order:-1; max-width:340px; margin-inline:auto; width:100%; }
+}
+
+@media (max-width:820px){
+  .navbar__links{
+    position:fixed; inset:0 0 0 auto; width:min(84vw,360px); height:100svh;
+    background:var(--acai-black); flex-direction:column; align-items:flex-start; justify-content:center;
+    padding:2rem 2.2rem; gap:1.6rem; transform:translateX(100%); transition:transform .45s var(--ease);
+    z-index:205;
+  }
+  .navbar__links.is-open{ transform:translateX(0); }
+  .nav-link{ font-size:1.15rem; }
+  .navbar__cta{ margin-left:0; margin-top:.6rem; }
+  .navbar__burger{ display:flex; }
+  .navbar__burger[aria-expanded="true"] span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+  .navbar__burger[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+  .navbar__burger[aria-expanded="true"] span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+  .hero__content{ padding-block:150px 60px; }
+  .gallery__grid{ grid-template-columns:repeat(2,1fr); grid-auto-rows:150px; }
+  .reviews__grid{ grid-template-columns:1fr; }
+  .stat-strip__inner{ flex-direction:column; text-align:center; gap:1rem; }
+  .stat-strip__rating{ flex-direction:column; }
+}
+
+@media (max-width:480px){
+  .container{ padding-inline:18px; }
+  section{ padding-block:3.4rem; }
+  .hero__meta{ gap:1rem; font-size:.84rem; }
+  .menu__grid{ grid-template-columns:1fr; }
+  .info-strip{ padding:1.1rem 1.4rem; }
+  .whatsapp-float{ right:14px; bottom:14px; width:52px; height:52px; }
+}
+
+/* ---------- 8. MOTION / A11Y ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+  [data-reveal]{ opacity:1; transform:none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Indicador de acessibilidade: pular para conteúdo -->
+<a class="skip-link" href="#cardapio">Pular para o cardápio</a>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <div class="navbar__inner container">
+    <a href="#inicio" class="navbar__logo">
+      <span class="navbar__logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="34" height="34"><path d="M20 3c6 5 11 12 11 19a11 11 0 1 1-22 0c0-7 5-14 11-19Z" fill="currentColor"/></svg>
+      </span>
+      <span class="navbar__logo-text">Hora do <em>Açaí</em></span>
+    </a>
+
+    <nav class="navbar__links" id="navLinks" aria-label="Navegação principal">
+      <a href="#inicio" class="nav-link">Início</a>
+      <a href="#cardapio" class="nav-link">Cardápio</a>
+      <a href="#fotos" class="nav-link">Fotos</a>
+      <a href="#avaliacoes" class="nav-link">Avaliações</a>
+      <a href="#localizacao" class="nav-link">Localização</a>
+      <a href="#" class="btn btn--primary btn--small navbar__cta" data-order-btn>Pedir agora</a>
+    </nav>
+
+    <button class="navbar__burger" id="burgerBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="navbar__overlay" id="navOverlay"></div>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="hero__media" aria-hidden="true">
+      <img src="https://placehold.co/1600x2000/2a1533/f6f0e4?font=playfair-display&text=FOTO+REAL+DO+A%C3%87A%C3%8D+%0A(substituir)" alt="" class="hero__img" loading="eager">
+      <div class="hero__gradient"></div>
+    </div>
+
+    <div class="hero__content container">
+      <p class="eyebrow reveal" data-reveal>Castanhal · Pará</p>
+      <h1 class="hero__title">
+        <span class="reveal" data-reveal data-delay="1">Seu açaí.</span>
+        <span class="reveal reveal--italic" data-reveal data-delay="2">Do seu jeito.</span>
+      </h1>
+      <p class="hero__subtitle reveal" data-reveal data-delay="3">Escolha seus favoritos, monte sua combinação e aproveite.</p>
+
+      <div class="hero__actions reveal" data-reveal data-delay="4">
+        <a href="#cardapio" class="btn btn--ghost-light">Ver cardápio</a>
+        <a href="#" class="btn btn--primary" data-order-btn>Pedir agora</a>
+      </div>
+
+      <ul class="hero__meta reveal" data-reveal data-delay="5">
+        <li><span aria-hidden="true">⭐</span> 4,7/5</li>
+        <li><span aria-hidden="true">📍</span> Castanhal — PA</li>
+        <li id="statusPill" class="status-pill status-pill--loading">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Verificando horário…</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero__scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- ============ DESTAQUE ============ -->
+  <section class="feature" id="destaque">
+    <div class="container feature__grid">
+      <div class="feature__image-wrap reveal" data-reveal>
+        <div class="blob-frame">
+          <img src="https://placehold.co/900x1000/6e2e63/f6f0e4?text=FOTO+DO+A%C3%87A%C3%8D%0A(substituir)" alt="Tigela de açaí montada com frutas e granola" loading="lazy">
+        </div>
+        <span class="feature__badge">Feito na hora</span>
+      </div>
+
+      <div class="feature__text">
+        <p class="eyebrow reveal" data-reveal>Nossa essência</p>
+        <h2 class="section-title reveal" data-reveal>O seu açaí,<br><em>do seu jeito</em></h2>
+        <p class="feature__desc reveal" data-reveal data-delay="1">
+          Escolha seus sabores e complementos favoritos e monte a combinação perfeita para você.
+        </p>
+        <a href="#cardapio" class="btn btn--outline reveal" data-reveal data-delay="2">Ver cardápio</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <svg viewBox="0 0 200 24" preserveAspectRatio="none"><path d="M0 12 Q 20 2, 40 12 T 80 12 T 120 12 T 160 12 T 200 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </div>
+
+  <!-- ============ CARDÁPIO ============ -->
+  <section class="menu" id="cardapio">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow reveal" data-reveal>Cardápio</p>
+        <h2 class="section-title reveal" data-reveal>Nosso cardápio</h2>
+        <p class="section-sub reveal" data-reveal data-delay="1">Escolha seu favorito e aproveite.</p>
+      </header>
+
+      <!-- ===================================================================
+           ÁREA FÁCIL DE EDITAR — PRODUTOS
+           Os itens abaixo são EXEMPLOS/PLACEHOLDERS pois o cardápio real da
+           Hora do Açaí não foi fornecido. Substitua nome, descrição, preço e
+           foto de cada card pelos dados reais antes de publicar.
+           Estrutura de cada card mantida em js/script.js (CONFIG.products)
+           seria uma alternativa; aqui optamos por HTML estático comentado
+           para facilitar a edição direta por qualquer pessoa.
+      ==================================================================== -->
+
+      <div class="menu__tabs" id="menuTabs" role="tablist" aria-label="Categorias do cardápio">
+        <button class="menu__tab is-active" role="tab" aria-selected="true" data-cat="tigelas">Tigelas</button>
+        <button class="menu__tab" role="tab" aria-selected="false" data-cat="copos">Copos</button>
+        <button class="menu__tab" role="tab" aria-selected="false" data-cat="combos">Combos</button>
+        <button class="menu__tab" role="tab" aria-selected="false" data-cat="adicionais">Adicionais</button>
+      </div>
+
+      <div class="menu__grid" id="menuGrid">
+        <!-- TIGELAS -->
+        <article class="menu-card" data-cat="tigelas" data-reveal>
+          <span class="menu-card__example">Exemplo</span>
+          <div class="menu-card__img-wrap">
+            <img src="https://placehold.co/600x600/3a1e4f/f6f0e4?text=FOTO+DO%0APRODUTO" alt="Tigela de açaí — foto de exemplo" loading="lazy">
+          </div>
+          <div class="menu-card__body">
+            <h3>Tigela Tradicional</h3>
+            <p>Descrição a ser confirmada com o cliente.</p>
+            <div class="menu-card__footer">
+              <span class="menu-card__price">R$ —,—</span>
+              <button class="btn btn--small btn--primary" data-order-btn>Pedir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-cat="tigelas" data-reveal>
+          <span class="menu-card__example">Exemplo</span>
+          <div class="menu-card__img-wrap">
+            <img src="https://placehold.co/600x600/3a1e4f/f6f0e4?text=FOTO+DO%0APRODUTO" alt="Tigela de açaí — foto de exemplo" loading="lazy">
+          </div>
+          <div class="menu-card__body">
+            <h3>Tigela Especial</h3>
+            <p>Descrição a ser confirmada com o cliente.</p>
+            <div class="menu-card__footer">
+              <span class="menu-card__price">R$ —,—</span>
+              <button class="btn btn--small btn--primary" data-order-btn>Pedir</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- COPOS -->
+        <article class="menu-card" data-cat="copos" hidden data-reveal>
+          <span class="menu-card__example">Exemplo</span>
+          <div class="menu-card__img-wrap">
+            <img src="https://placehold.co/600x600/6e2e63/f6f0e4?text=FOTO+DO%0APRODUTO" alt="Copo de açaí — foto de exemplo" loading="lazy">
+          </div>
+          <div class="menu-card__body">
+            <h3>Copo 300ml</h3>
+            <p>Descrição a ser confirmada com o cliente.</p>
+            <div class="menu-card__footer">
+              <span class="menu-card__price">R$ —,—</span>
+              <button class="btn btn--small btn--primary" data-order-btn>Pedir</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-card" data-cat="copos" hidden data-reveal>
+          <span class="menu-card__example">Exemplo</span>
+          <div class="menu-card__img-wrap">
+            <img src="https://placehold.co/600x600/6e2e63/f6f0e4?text=FOTO+DO%0APRODUTO" alt="Copo de açaí — foto de exemplo" loading="lazy">
+          </div>
+          <div class="menu-card__body">
+            <h3>Copo 500ml</h3>
+            <p>Descrição a ser confirmada com o cliente.</p>
+            <div class="menu-card__footer">
+              <span class="menu-card__price">R$ —,—</span>
+              <button class="btn btn--small btn--primary" data-order-btn>Pedir</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- COMBOS -->
+        <article class="menu-card" data-cat="combos" hidden data-reveal>
+          <span class="menu-card__example">Exemplo</span>
+          <div class="menu-card__img-wrap">
+            <img src="https://placehold.co/600x600/cb9a47/2a1533?text=FOTO+DO%0APRODUTO" alt="Combo de açaí — foto de exemplo" loading="lazy">
+          </div>
+          <div class="menu-card__body">
+            <h3>Combo Dupla</h3>
+            <p>Descrição a ser confirmada com o cliente.</p>
+            <div class="menu-card__footer">
+              <span class="menu-card__price">R$ —,—</span>
+              <button class="btn btn--small btn--primary" data-order-btn>Pedir</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ADICIONAIS -->
+        <article class="menu-card" data-cat="adicionais" hidden data-reveal>
+          <span class="menu-card__example">Exemplo</span>
+          <div class="menu-card__img-wrap">
+            <img src="https://placehold.co/600x600/4b6b45/f6f0e4?text=FOTO+DO%0AADICIONAL" alt="Adicional — foto de exemplo" loading="lazy">
+          </div>
+          <div class="menu-card__body">
+            <h3>Adicional</h3>
+            <p>Descrição a ser confirmada com o cliente.</p>
+            <div class="menu-card__footer">
+              <span class="menu-card__price">R$ —,—</span>
+              <button class="btn btn--small btn--primary" data-order-btn>Pedir</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="menu__note">* Fotos, produtos e preços exibidos acima são exemplos ilustrativos. Substitua pelas informações reais da Hora do Açaí antes de publicar.</p>
+    </div>
+  </section>
+
+  <!-- ============ PROVA SOCIAL (faixa compacta) ============ -->
+  <section class="stat-strip">
+    <div class="container stat-strip__inner reveal" data-reveal>
+      <div class="stat-strip__rating">
+        <span class="stat-strip__number">4,7</span>
+        <div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <span class="stat-strip__count">6 avaliações no Google</span>
+        </div>
+      </div>
+      <p class="stat-strip__msg">Uma experiência que nossos clientes recomendam.</p>
+    </div>
+  </section>
+
+  <!-- ============ GALERIA ============ -->
+  <section class="gallery" id="fotos">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow reveal" data-reveal>Fotos</p>
+        <h2 class="section-title reveal" data-reveal>Conheça a Hora do Açaí</h2>
+        <p class="section-sub reveal" data-reveal data-delay="1">Um pouco do nosso ambiente e dos nossos produtos.</p>
+      </header>
+
+      <!-- Grid assimétrico — substituir cada foto pela foto real correspondente -->
+      <div class="gallery__grid" id="galleryGrid">
+        <button class="gallery__item gallery__item--tall" data-reveal>
+          <img src="https://placehold.co/800x1100/2a1533/f6f0e4?text=FOTO+DO%0AESTABELECIMENTO" alt="Foto de exemplo do estabelecimento" loading="lazy">
+        </button>
+        <button class="gallery__item" data-reveal>
+          <img src="https://placehold.co/800x800/3a1e4f/f6f0e4?text=FOTO+DE%0APRODUTO" alt="Foto de exemplo de produto" loading="lazy">
+        </button>
+        <button class="gallery__item" data-reveal>
+          <img src="https://placehold.co/800x800/6e2e63/f6f0e4?text=FOTO+DE%0APRODUTO" alt="Foto de exemplo de produto" loading="lazy">
+        </button>
+        <button class="gallery__item gallery__item--wide" data-reveal>
+          <img src="https://placehold.co/1200x800/cb9a47/2a1533?text=FOTO+DO%0AAMBIENTE" alt="Foto de exemplo do ambiente" loading="lazy">
+        </button>
+        <button class="gallery__item" data-reveal>
+          <img src="https://placehold.co/800x800/4b6b45/f6f0e4?text=FOTO+DE%0APRODUTO" alt="Foto de exemplo de produto" loading="lazy">
+        </button>
+        <button class="gallery__item gallery__item--tall" data-reveal>
+          <img src="https://placehold.co/800x1100/2a1533/f6f0e4?text=FOTO+DO%0AATENDIMENTO" alt="Foto de exemplo do atendimento" loading="lazy">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Fechar imagem">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Foto anterior">‹</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Próxima foto">›</button>
+  </div>
+
+  <!-- ============ AVALIAÇÕES ============ -->
+  <section class="reviews" id="avaliacoes">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow reveal" data-reveal>Avaliações</p>
+        <h2 class="section-title reveal" data-reveal>Quem prova, aprova.</h2>
+        <div class="reviews__score reveal" data-reveal data-delay="1">
+          <span class="reviews__score-number">4,7</span>
+          <div class="reviews__score-details">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <span>6 avaliações no Google</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Cards de avaliação: conteúdo real (nome/comentário) ainda não
+           fornecido. Estrutura pronta para receber as 6 avaliações reais. -->
+      <div class="reviews__grid">
+        <article class="review-card" data-reveal>
+          <span class="review-card__example">Exemplo</span>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p class="review-card__text">Avaliação real a ser inserida.</p>
+          <p class="review-card__author">Cliente do Google</p>
+        </article>
+        <article class="review-card" data-reveal>
+          <span class="review-card__example">Exemplo</span>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p class="review-card__text">Avaliação real a ser inserida.</p>
+          <p class="review-card__author">Cliente do Google</p>
+        </article>
+        <article class="review-card" data-reveal>
+          <span class="review-card__example">Exemplo</span>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p class="review-card__text">Avaliação real a ser inserida.</p>
+          <p class="review-card__author">Cliente do Google</p>
+        </article>
+      </div>
+
+      <a class="btn btn--outline reviews__cta reveal" data-reveal href="https://maps.app.goo.gl/TEGeT6HxZ1BSPsT37" target="_blank" rel="noopener">Ver avaliações no Google</a>
+    </div>
+  </section>
+
+  <!-- ============ LOCALIZAÇÃO ============ -->
+  <section class="location" id="localizacao">
+    <div class="container location__grid">
+      <div class="location__text reveal" data-reveal>
+        <p class="eyebrow">Localização</p>
+        <h2 class="section-title">Encontre a Hora do Açaí</h2>
+
+        <ul class="location__list">
+          <li><span aria-hidden="true">📍</span> Av. Barão do Rio Branco — Titanlândia, Castanhal — PA, 68740-000</li>
+          <li><span aria-hidden="true">📞</span> <a href="tel:+5591987325242">(91) 98732-5242</a></li>
+          <li><span aria-hidden="true">🕐</span> Segunda a sábado: 11:00–22:00</li>
+          <li><span aria-hidden="true">🕐</span> Domingo: 11:00–22:30</li>
+        </ul>
+
+        <a class="btn btn--primary" href="https://maps.app.goo.gl/TEGeT6HxZ1BSPsT37" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+
+      <a class="location__map reveal" data-reveal data-delay="1" href="https://maps.app.goo.gl/TEGeT6HxZ1BSPsT37" target="_blank" rel="noopener" aria-label="Abrir localização no Google Maps">
+        <div class="location__map-visual">
+          <svg viewBox="0 0 400 400" width="100%" height="100%" aria-hidden="true">
+            <rect width="400" height="400" fill="#3a1e4f"/>
+            <path d="M0 260 L400 220 M0 320 L400 300 M120 0 L100 400 M260 0 L300 400" stroke="#5a3a67" stroke-width="2" fill="none"/>
+          </svg>
+          <span class="location__map-pin" aria-hidden="true">📍</span>
+          <span class="location__map-label">Ver no Google Maps</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Ficha compacta da empresa -->
+    <div class="container">
+      <div class="info-strip reveal" data-reveal>
+        <span class="info-strip__name">Hora do Açaí</span>
+        <span>Loja de açaí</span>
+        <span>📍 Castanhal — PA</span>
+        <span>⭐ 4,7/5</span>
+        <span>💰 R$40–60</span>
+        <span>🕐 Seg–Sáb 11:00–22:00 · Dom 11:00–22:30</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ WHATSAPP FLUTUANTE ============
+     Exibido apenas se CONFIG.isWhatsApp = true em js/script.js
+     (o número ainda não foi confirmado como WhatsApp). -->
+<a href="#" class="whatsapp-float" id="whatsappFloat" data-order-btn aria-label="Pedir pelo WhatsApp" hidden>
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor"><path d="M16 2C8.3 2 2 8.3 2 16c0 2.8.8 5.5 2.4 7.8L2 30l6.4-2.3C10.6 29.2 13.3 30 16 30c7.7 0 14-6.3 14-14S23.7 2 16 2zm7.6 20.1c-.3.9-1.7 1.7-2.7 1.9-.7.1-1.6.2-4.7-1-4-1.6-6.5-5.6-6.7-5.9-.2-.3-1.6-2.2-1.6-4.1 0-1.9 1-2.9 1.4-3.3.4-.4.8-.5 1.1-.5h.8c.3 0 .6 0 .9.7.3.8 1.1 2.7 1.2 2.9.1.2.2.4 0 .7-.1.3-.2.4-.4.6-.2.2-.4.5-.6.7-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.7 1.5 1.3 2.7 1.7 3.1 1.9.4.2.6.1.8-.1.2-.2 1-1.1 1.2-1.5.2-.4.5-.3.8-.2.3.1 2.1 1 2.5 1.2.4.2.6.3.7.4.1.3.1.9-.2 1.8z"/></svg>
+</a>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <span class="navbar__logo-text footer__logo">Hora do <em>Açaí</em></span>
+      <p>Av. Barão do Rio Branco — Titanlândia, Castanhal — PA, 68740-000</p>
+      <p><a href="tel:+5591987325242">(91) 98732-5242</a></p>
+      <p class="footer__rating">⭐ 4,7/5 — 6 avaliações</p>
+      <!-- Instagram: adicionar quando o @ oficial for confirmado -->
+      <!-- <a href="https://instagram.com/SEU_USUARIO" target="_blank" rel="noopener">Instagram</a> -->
+    </div>
+
+    <nav class="footer__links" aria-label="Links do rodapé">
+      <a href="#inicio">Início</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#localizacao">Localização</a>
+      <a href="https://maps.app.goo.gl/TEGeT6HxZ1BSPsT37" target="_blank" rel="noopener">Google Maps</a>
+    </nav>
+  </div>
+  <div class="container footer__bottom">
+    <p>© 2026 Hora do Açaí. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   HORA DO AÇAÍ — script.js
+   ========================================================================= */
+
+/* =========================================================================
+   ÁREA FÁCIL DE EDITAR
+   Altere aqui telefone, WhatsApp e horário de funcionamento.
+   Todo o resto do site lê esses valores automaticamente.
+   ========================================================================= */
+const CONFIG = {
+  // Telefone oficial da Hora do Açaí
+  phone: "5591987325242", // formato: 55 + DDD + número, apenas dígitos
+
+  // Defina true SOMENTE quando for confirmado que este número é WhatsApp.
+  // Enquanto for false, os botões "Pedir agora" abrem uma ligação (tel:)
+  // e o botão flutuante de WhatsApp fica oculto.
+  isWhatsApp: false,
+
+  // Mensagem pré-preenchida usada apenas quando isWhatsApp = true
+  whatsappMessage: "Olá! Gostaria de fazer um pedido na Hora do Açaí.",
+
+  // Horário real de funcionamento (0 = domingo ... 6 = sábado)
+  hours: {
+    0: { open: "11:00", close: "22:30" }, // domingo
+    1: { open: "11:00", close: "22:00" }, // segunda
+    2: { open: "11:00", close: "22:00" },
+    3: { open: "11:00", close: "22:00" },
+    4: { open: "11:00", close: "22:00" },
+    5: { open: "11:00", close: "22:00" },
+    6: { open: "11:00", close: "22:00" }, // sábado
+  },
+
+  weekdayNames: ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"],
+};
+
+/* ---------- Helpers ---------- */
+function toMinutes(hhmm) {
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+}
+
+function buildOrderLink() {
+  if (CONFIG.isWhatsApp) {
+    return `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(CONFIG.whatsappMessage)}`;
+  }
+  return `tel:+${CONFIG.phone}`;
+}
+
+/* ---------- Botões de pedido (usa o CONFIG acima) ---------- */
+function wireOrderButtons() {
+  const link = buildOrderLink();
+  document.querySelectorAll("[data-order-btn]").forEach((el) => {
+    el.setAttribute("href", link);
+    if (CONFIG.isWhatsApp) el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener");
+  });
+
+  const waFloat = document.getElementById("whatsappFloat");
+  if (waFloat) {
+    if (CONFIG.isWhatsApp) {
+      waFloat.hidden = false;
+    } else {
+      waFloat.hidden = true;
+    }
+  }
+}
+
+/* ---------- Indicador ABERTO / FECHADO ---------- */
+function updateStatusPill() {
+  const pill = document.getElementById("statusPill");
+  if (!pill) return;
+  const textEl = pill.querySelector(".status-text");
+
+  const now = new Date();
+  const day = now.getDay();
+  const minutesNow = now.getHours() * 60 + now.getMinutes();
+  const today = CONFIG.hours[day];
+
+  const isOpen = today && minutesNow >= toMinutes(today.open) && minutesNow < toMinutes(today.close);
+
+  pill.classList.remove("status-pill--loading");
+
+  if (isOpen) {
+    pill.classList.remove("status-pill--closed");
+    textEl.textContent = `Aberto agora · fecha às ${today.close}`;
+    pill.querySelector(".status-dot") && (pill.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span class="status-text">🟢 Aberto agora · fecha às ${today.close}</span>`);
+  } else {
+    pill.classList.add("status-pill--closed");
+    // encontra o próximo horário de abertura
+    let nextInfo = "";
+    for (let i = 0; i <= 7; i++) {
+      const checkDay = (day + i) % 7;
+      const hrs = CONFIG.hours[checkDay];
+      if (!hrs) continue;
+      if (i === 0 && minutesNow < toMinutes(hrs.open)) {
+        nextInfo = `abre hoje às ${hrs.open}`;
+        break;
+      }
+      if (i > 0) {
+        nextInfo = i === 1 ? `abre amanhã às ${hrs.open}` : `abre ${CONFIG.weekdayNames[checkDay]} às ${hrs.open}`;
+        break;
+      }
+    }
+    pill.innerHTML = `<span class="status-dot" aria-hidden="true"></span><span class="status-text">🔴 Fechado agora${nextInfo ? " · " + nextInfo : ""}</span>`;
+  }
+}
+
+/* ---------- Navbar: scroll state ---------- */
+function wireNavbarScroll() {
+  const navbar = document.getElementById("navbar");
+  if (!navbar) return;
+  const onScroll = () => {
+    navbar.classList.toggle("is-scrolled", window.scrollY > 40);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+}
+
+/* ---------- Navbar: menu mobile ---------- */
+function wireMobileMenu() {
+  const burger = document.getElementById("burgerBtn");
+  const links = document.getElementById("navLinks");
+  const overlay = document.getElementById("navOverlay");
+  if (!burger || !links || !overlay) return;
+
+  function closeMenu() {
+    links.classList.remove("is-open");
+    overlay.classList.remove("is-active");
+    burger.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+  function openMenu() {
+    links.classList.add("is-open");
+    overlay.classList.add("is-active");
+    burger.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  }
+
+  burger.addEventListener("click", () => {
+    const isOpen = links.classList.contains("is-open");
+    isOpen ? closeMenu() : openMenu();
+  });
+  overlay.addEventListener("click", closeMenu);
+  links.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+}
+
+/* ---------- Scroll reveal ---------- */
+function wireScrollReveal() {
+  const items = document.querySelectorAll("[data-reveal]");
+  if (!("IntersectionObserver" in window) || items.length === 0) {
+    items.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+  );
+  items.forEach((el) => observer.observe(el));
+}
+
+/* ---------- Cardápio: filtro por categoria ---------- */
+function wireMenuTabs() {
+  const tabs = document.querySelectorAll(".menu__tab");
+  const cards = document.querySelectorAll(".menu-card");
+  if (!tabs.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => { t.classList.remove("is-active"); t.setAttribute("aria-selected", "false"); });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-selected", "true");
+
+      const cat = tab.dataset.cat;
+      cards.forEach((card) => {
+        const match = card.dataset.cat === cat;
+        card.hidden = !match;
+        if (match) {
+          card.classList.remove("is-visible");
+          requestAnimationFrame(() => card.classList.add("is-visible"));
+        }
+      });
+    });
+  });
+}
+
+/* ---------- Galeria: lightbox ---------- */
+function wireLightbox() {
+  const items = Array.from(document.querySelectorAll(".gallery__item"));
+  const lightbox = document.getElementById("lightbox");
+  const imgEl = document.getElementById("lightboxImg");
+  const closeBtn = document.getElementById("lightboxClose");
+  const prevBtn = document.getElementById("lightboxPrev");
+  const nextBtn = document.getElementById("lightboxNext");
+  if (!items.length || !lightbox) return;
+
+  let current = 0;
+
+  function show(index) {
+    current = (index + items.length) % items.length;
+    const img = items[current].querySelector("img");
+    imgEl.src = img.src;
+    imgEl.alt = img.alt;
+  }
+  function open(index) {
+    show(index);
+    lightbox.classList.add("is-active");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+  function close() {
+    lightbox.classList.remove("is-active");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  items.forEach((item, i) => item.addEventListener("click", () => open(i)));
+  closeBtn.addEventListener("click", close);
+  prevBtn.addEventListener("click", () => show(current - 1));
+  nextBtn.addEventListener("click", () => show(current + 1));
+  lightbox.addEventListener("click", (e) => { if (e.target === lightbox) close(); });
+  window.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("is-active")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+}
+
+/* ---------- Init ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  wireOrderButtons();
+  updateStatusPill();
+  wireNavbarScroll();
+  wireMobileMenu();
+  wireScrollReveal();
+  wireMenuTabs();
+  wireLightbox();
+
+  // Atualiza o indicador de horário a cada minuto
+  setInterval(updateStatusPill, 60 * 1000);
+});
+
+</script>
+</body>
+</html>
